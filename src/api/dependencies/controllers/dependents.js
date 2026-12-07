@@ -12,6 +12,7 @@ export default {
       query: Joi.object({
         gteVersion: Joi.string().trim(),
         lteVersion: Joi.string().trim(),
+        ltVersion: Joi.string().trim(),
         environment: Joi.string().trim(),
         team: Joi.string().trim(),
         tag: Joi.string().trim(),
@@ -33,6 +34,10 @@ export default {
 
     if (searchQuery.lteVersion) {
       searchQuery.lteVersion = semverToBigint(searchQuery.lteVersion)
+    }
+
+    if (searchQuery.ltVersion) {
+      searchQuery.ltVersion = semverToBigint(searchQuery.ltVersion)
     }
 
     const limit = request.query.size

@@ -5,6 +5,7 @@ const whereClauses = {
   type: (idx) => `d.type = $${idx}`,
   gteVersion: (idx) => `d.version_num >= $${idx}`,
   lteVersion: (idx) => `d.version_num <= $${idx}`,
+  ltVersion: (idx) => `d.version_num < $${idx}`,
   environment: (idx) => `env.value = $${idx}`,
   team: (idx) => `teams.value = $${idx}`,
   tag: (idx) => `tg.value = $${idx}`,
