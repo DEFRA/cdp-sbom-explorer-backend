@@ -2,6 +2,8 @@ import { semverToBigint } from '../../importer/helpers/semver-to-bigint.js'
 import Joi from 'joi'
 import { listDependents } from '../database/listDependents.js'
 
+const versionFilters = ['gteVersion', 'lteVersion', 'ltVersion']
+
 export default {
   options: {
     validate: {
@@ -28,16 +30,10 @@ export default {
       ...request.params
     }
 
-    if (searchQuery.gteVersion) {
-      searchQuery.gteVersion = semverToBigint(searchQuery.gteVersion)
-    }
-
-    if (searchQuery.lteVersion) {
-      searchQuery.lteVersion = semverToBigint(searchQuery.lteVersion)
-    }
-
-    if (searchQuery.ltVersion) {
-      searchQuery.ltVersion = semverToBigint(searchQuery.ltVersion)
+    for (const key of versionFilters) {
+      if (searchQuery[key]) {
+        searchQuery[key] = semverToBigint(searchQuery[key])
+      }
     }
 
     const limit = request.query.size
