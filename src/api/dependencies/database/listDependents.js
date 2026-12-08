@@ -9,7 +9,8 @@ const whereClauses = {
   team: (idx) => `teams.value = $${idx}`,
   tag: (idx) => `tg.value = $${idx}`,
   entity: (idx) => `e.name = $${idx}`,
-  stage: (idx) => `e.stage = $${idx}`
+  stage: (idx) => `e.stage = $${idx}`,
+  excludeStage: (idx) => `e.stage <> $${idx}`
 }
 
 export async function listDependents(
