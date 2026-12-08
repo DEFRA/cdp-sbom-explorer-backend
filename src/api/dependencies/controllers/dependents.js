@@ -20,7 +20,7 @@ export default {
         excludeStage: Joi.string().trim(),
         page: Joi.number().integer().default(1).min(1),
         size: Joi.number().integer().default(50).min(1).max(100)
-      })
+      }).oxor('stage', 'excludeStage')
     }
   },
   handler: async (request, h) => {
