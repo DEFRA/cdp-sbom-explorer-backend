@@ -14,7 +14,7 @@ const pushLatestVersions = {
       (v) => ({ name: v.name, version: v.version, value: 'latest' }),
       true
     )
-    const latestResult = await bulkUpdateTags(request, tags)
+    const latestResult = await bulkUpdateTags(request, tags, true)
     request.logger.info(`refreshed latest, ${latestResult} updated`)
     return h.response(latestResult).code(200)
   }
